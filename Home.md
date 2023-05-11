@@ -4,33 +4,89 @@
 
 ### File opening
 
-Ability to open MEI files from the ‘Open file’ menu;
+MEI files can be imported from the `Open...` menu with a selection of `*.mei` files: 
 
 <img width="639" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/397c3e8c-ce50-4c63-a4f6-bd369851c092">
 
+Previously opened MEI files appear in the file list with a dedicated `<xml> 🎵 MEI` file icon:
+
 <img width="443" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/69df21e0-d449-476c-b8e1-b2c1f5ccd60e">
+
+The `Preferences` dialog includes a MEI checkbox option `Import MEI layout` (not implemented) in the `Import` section:
 
 <img width="881" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/bd71e7cf-f148-4b03-9f8c-10c021cbb58c">
 
-
 ### File saving
 
-Ability to save MEI files through the ‘Export’ menu
+MEI files can be saved through the `Export...` menu that includes an MEI section. The MEI section includes an option `Include page and system breaks` (not implemented) as well as the standard part extraction option:
 
 <img width="804" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/cc2bf69b-baa9-4316-a237-b70b6b533767">
 
 
 ### User feedback
 
-User feedback when features cannot be imported or exported
+When possible, some feedback is provided when features cannot be imported. The feedback is shown in dialog that allows for the process to be continued if desirable:
+
+<img width="514" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/cb26cec3-5d9c-45e7-987f-209e6c58f10d">
+
+Additional lower-level feedback might be provided in the logs
 
 ### Metadata
 
-Preservation of the existing MEI header when importing and re-exporting an MEI file
+The following metadata tags from the score properties are exported to the MEI header:
+* Work title
+* Arranger
+* Composer
+* Copyright
+* Lyricist
+* Translator
+
+```xml
+<meiHead>
+    <fileDesc>
+        <titleStmt>
+            <title>Work title</title>
+            <respStmt>
+                <persName role="arranger">Arranger is me</persName>
+                <persName role="composer">Composer is me</persName>
+                <persName role="lyricist">Another lyricist</persName>
+                <persName role="translator">Deepl</persName>
+            </respStmt>
+        </titleStmt>
+        <pubStmt>
+            <date isodate="2023-05-09-14:34:46" />
+            <availability>
+                <distributor>CC-By</distributor>
+            </availability>
+        </pubStmt>
+    </fileDesc>
+</meiHead>
+```
+
+:warning: The following tags are currently **not preserved** since no obvious place in MEI basic has been found:
+* Creation date
+* Plateform
+* Source
+
+
+
+When importing and MEI file, the values in the MEI header (if found) as set back as score properties. The entire MEI header is also preserved. When exporting again to MEI, the original header is re-exported as such and the score properties are ignored. However, the original MEI header can be deleted from the score properties dialog.
 
 ### Command-line
 
-Conversion from and to MEI through the MuseScore command-line
+The conversion from and to MEI through the MuseScore is possible with standard MuseScore command-line options.
+
+For example, converting a MuseScore file to MEI:
+```bash
+mscore file.mscz -o file.mei
+```
+
+Converting and MEI file to MuseScore:
+```bash
+mscore file.mei -o file.mscz
+```
+
+The option `-f` can also be added to by-pass score corruption warnings. 
 
 ## Core features
 
