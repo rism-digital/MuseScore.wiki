@@ -70,7 +70,7 @@ The following metadata tags from the score properties are exported to the MEI he
 
 When importing and MEI file, the values in the MEI header (if found) as set back as score properties. The entire MEI header is also preserved. When exporting again to MEI, the original header is re-exported as such and the score properties are ignored. However, the original MEI header can be deleted from the score properties dialog.
 
-### Command-line
+### Command-line ✅
 
 The conversion from and to MEI through the MuseScore is possible with standard MuseScore command-line options.
 
