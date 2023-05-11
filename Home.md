@@ -31,7 +31,7 @@ When possible, some feedback is provided when features cannot be imported. The f
 
 Additional lower-level feedback might be provided in the logs
 
-### Metadata :warning:
+### Metadata :large_orange_diamond:
 
 The following metadata tags from the score properties are exported to the MEI header:
 * Work title
