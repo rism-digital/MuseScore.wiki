@@ -2,7 +2,7 @@
 
 ## Input / output
 
-### ✅ File opening
+### File opening ✅
 
 MEI files can be imported from the `Open...` menu with a selection of `*.mei` files: 
 
