@@ -17,6 +17,9 @@ Ability to open MEI files from the ‘Open file’ menu;
 
 Ability to save MEI files through the ‘Export’ menu
 
+<img width="804" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/cc2bf69b-baa9-4316-a237-b70b6b533767">
+
+
 ### User feedback
 
 User feedback when features cannot be imported or exported
