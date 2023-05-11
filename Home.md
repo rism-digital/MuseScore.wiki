@@ -2,7 +2,7 @@
 
 ## Input / output
 
-### ✅ File opening
+### File opening
 
 MEI files can be imported from the `Open...` menu with a selection of `*.mei` files: 
 
@@ -67,8 +67,6 @@ The following metadata tags from the score properties are exported to the MEI he
 * Creation date
 * Platform
 * Source
-
-
 
 When importing and MEI file, the values in the MEI header (if found) as set back as score properties. The entire MEI header is also preserved. When exporting again to MEI, the original header is re-exported as such and the score properties are ignored. However, the original MEI header can be deleted from the score properties dialog.
 
