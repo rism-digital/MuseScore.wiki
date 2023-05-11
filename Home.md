@@ -65,7 +65,7 @@ The following metadata tags from the score properties are exported to the MEI he
 
 :warning: The following tags are currently **not preserved** since no obvious place in MEI basic has been found:
 * Creation date
-* Plateform
+* Platform
 * Source
 
 
