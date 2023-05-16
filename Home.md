@@ -110,7 +110,7 @@ The option `-f` can also be added to by-pass score corruption warnings.
 
 ### Figure bass and chord labels
 
-## Additional text directives
+### Additional text directives
 
 ### Slurs and ties
 
