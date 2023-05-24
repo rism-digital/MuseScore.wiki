@@ -88,7 +88,7 @@ The option `-f` can also be added to by-pass score corruption warnings.
 
 ## Core features
 
-### General score structure (staff naming and grouping)
+### General score structure (staff naming and grouping) ✅
 
 The score structure is encoded in the top-level `scoreDef` that is the first child of `score`.
 
