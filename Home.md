@@ -90,6 +90,17 @@ The option `-f` can also be added to by-pass score corruption warnings.
 
 ### General score structure (staff naming and grouping)
 
+The score structure is encoded in the top-level `scoreDef` that is the first child of `score`.
+
+Since there is not direct mapping of  part structure from MuseScore within the MEI `scoreDef`, the part structure is preserved through `label` and `labelAbbr` within `staffGrp` or `staffDef` elements.
+
+Relevant tests:
+* [score-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-01)
+* [score-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-02)
+
+Known limitations:
+* Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
+
 ### Transposing information
 
 ### Measure numbering
