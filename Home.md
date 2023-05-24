@@ -95,8 +95,8 @@ The score structure is encoded in the top-level `scoreDef` that is the first chi
 Since there is not direct mapping of  part structure from MuseScore within the MEI `scoreDef`, the part structure is preserved through `label` and `labelAbbr` within `staffGrp` or `staffDef` elements.
 
 Relevant tests:
-* [score-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-01)
-* [score-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-02)
+* [score-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-01/score-01.pdf)
+* [score-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-02/score-02.pdf)
 
 Known limitations:
 * Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
@@ -106,31 +106,31 @@ Known limitations:
 Transposing information is encoded in `staffDef@trans.diat` and `staffDef@trans.semi`
 
 Relevant tests:
-* [transpose-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/transpose-01)
+* [transpose-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/transpose-01/transpose-01.pdf)
 
 ### Measure numbering ✅
 
 Relevant tests:
-* [measure-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-01)
-* [measure-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-02)
+* [measure-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-01/measure-01.pdf)
+* [measure-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-02/measure-02.pdf)
 
 Known limitations: the MuseScore barline type `Reverse final` does not exist in MEI, it is exported as double `dbl` barline
 
 ### Time signatures ✅
 
 Relevant tests:
-* [time-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-01)
-* [time-signature-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-02)
+* [time-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-01/time-signature-01.pdf)
+* [time-signature-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-02/time-signature-02.pdf)
 
 ### Key signature ✅
 
 Relevant tests:
-* [key-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/key-signature-01)
+* [key-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/key-signature-01/key-signature-01.pdf)
 
 ### Clefs ✅
 
 Relevant tests:
-* [clef-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/clef-01)
+* [clef-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/clef-01/clef-01.pdf)
 
 ### Notes (including grace notes) and rests
 
