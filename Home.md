@@ -101,11 +101,20 @@ Relevant tests:
 Known limitations:
 * Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
 
-### Transposing information
+### Transposing information ✅
 
-### Measure numbering
+Transposing information is encoded in `staffDef@trans.diat` and `staffDef@trans.semi`
 
-### Time signatures, key signatures and clefs
+Relevant tests:
+* [transpose-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/transpose-01)
+
+### Measure numbering ✅
+
+### Time signatures ✅
+
+### Key signature ✅
+
+### Clefs ✅
 
 ### Notes (including grace notes) and rests
 
