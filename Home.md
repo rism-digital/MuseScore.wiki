@@ -118,9 +118,19 @@ Known limitations: the MuseScore barline type `Reverse final` does not exist in 
 
 ### Time signatures ✅
 
+Relevant tests:
+* [time-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-01)
+* [time-signature-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-02)
+
 ### Key signature ✅
 
+Relevant tests:
+* [key-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/key-signature-01)
+
 ### Clefs ✅
+
+Relevant tests:
+* [clef-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/clef-01)
 
 ### Notes (including grace notes) and rests
 
