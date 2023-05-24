@@ -110,6 +110,12 @@ Relevant tests:
 
 ### Measure numbering ✅
 
+Relevant tests:
+* [measure-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-01)
+* [measure-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-02)
+
+Known limitations: the MuseScore barline type `Reverse final` does not exist in MEI, it is exported as double `dbl` barline
+
 ### Time signatures ✅
 
 ### Key signature ✅
