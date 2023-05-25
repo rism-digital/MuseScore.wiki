@@ -135,8 +135,13 @@ The `pgHead` is organized in `<rend>` elements (up to 9) representing positions 
 </pgHead>
 ```
 
+Text element on multiple lines is supported will be encoded as mixed content and `lb`.
+
 * [page-head-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/page-head-02/page-head-02.pdf)
 * [page-head-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/page-head-02/page-head-02.pdf)
+
+Known limitations:
+* Text formatting (i.e., italic, bold, etc.) within a text element is currently not preserved.
 
 ### Transposing information
 
