@@ -22,10 +22,9 @@ The `Preferences` dialog includes a MEI checkbox option `Import MEI layout` (not
 
 Status ✅
 
-MEI files can be saved through the `Export...` menu that includes an MEI section. The MEI section includes an option `Include page and system breaks` (not implemented) as well as the standard part extraction option:
+MEI files can be saved through the `Export...` menu that includes an MEI section. The MEI section includes an option `Include page and system breaks` as well as the standard part extraction option:
 
 <img width="804" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/cc2bf69b-baa9-4316-a237-b70b6b533767">
-
 
 ### User feedback 
 
@@ -106,12 +105,38 @@ The score structure is encoded in the top-level `scoreDef` that is the first chi
 
 Since there is not direct mapping of  part structure from MuseScore within the MEI `scoreDef`, the part structure is preserved through `label` and `labelAbbr` within `staffGrp` or `staffDef` elements.
 
+Bracket supported are `bracket`, `brace`, `bracketsq` and `line`.
+
 Relevant tests:
 * [score-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-01/score-01.pdf)
 * [score-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/score-02/score-02.pdf)
 
 Known limitations:
 * Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
+
+### Title frame (page head)
+
+Status ✅
+
+The top (first) text frame in MuseScore is encoded as `pgHead`. Text elements are placed and size according to their type:
+* Title: top-center, size `x-large`
+* Subtitle: top-center, size `large`
+* Composer: bottom-right, size `normal`
+* Poet (lyricist): bottom-left, size `normal`
+* Instrument excerpt: top-left, size `normal`
+
+The `pgHead` is organized in `<rend>` elements (up to 9) representing positions aligned with `@halign` and `@valign`. Each text element is encoded in its own `<rend>` with the desired `@fontsize`. The type of the text element is encoded in `@label`. For example:
+
+```xml
+<pgHead>
+   <rend halign="center" valign="top">
+      <rend label="title" fontsize="x-large">Ach Gott und Herr</rend>
+   </rend>
+</pgHead>
+```
+
+* [page-head-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/page-head-02/page-head-02.pdf)
+* [page-head-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/page-head-02/page-head-02.pdf)
 
 ### Transposing information
 
@@ -126,15 +151,25 @@ Relevant tests:
 
 Status ✅
 
+Measure number in MuseScore are integers automatically incremented. They are encoded in `measure@n`. When a measure is excluded from the measure count in MuseScore, no `@n` is provided.
+
+Irregular (e.g., a pickup measure) will be have a `measure@metcon="false"`.
+
+MuseScore also has the option of adding a number to the measure count. The value is taken into account when writing and reading `measure@n`.
+
 Relevant tests:
 * [measure-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-01/measure-01.pdf)
 * [measure-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-02/measure-02.pdf)
 
-Known limitations: the MuseScore barline type `Reverse final` does not exist in MEI, it is exported as double `dbl` barline
+Known limitations: 
+* The MuseScore barline type `Reverse final` does not exist in MEI, it is exported as double `dbl` barline.
+* Measure numbers with text (e.g., `3a`) are represented by text elements in MuseScore and are currently not exported.
 
 ### Time signatures
 
 Status ✅
+
+Time signature changes occurring at all staves are encoded in a `scoreDef` change. When the time signature change is not the same on all staves, or is occurring only on some staves, a `scoreDef` with appropriate `staffDef` descendants is generated.
 
 Relevant tests:
 * [time-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-01/time-signature-01.pdf)
@@ -143,6 +178,8 @@ Relevant tests:
 ### Key signature
 
 Status ✅
+
+Key signature changes work as time signature. That is, there are encoded in a `scoreDef` when the same for all staves or in `staffDef` when not.
 
 Relevant tests:
 * [key-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/key-signature-01/key-signature-01.pdf)
