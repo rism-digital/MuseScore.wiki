@@ -14,16 +14,15 @@ The LibMEI code for the MEI import/export is in the MuseScore repository and doe
 
 ## Code structure
 
-The code is organized around three main C++ classes. The `MeiExporter` and `MeiImporter` classes, and the `MeiConverter` class. The `mu::engraving::Score` is passed to the constructor to these classes.
+The code is organized around three main C++ classes. The `MeiExporter` and `MeiImporter` classes, to which constructor the `mu::engraving::Score` is passed, and the `MeiConverter` class.
 
-In addition to these classes, there are also the `MeiWriter` and `MeiReader` classes inheriting from the `mu::project::INotationWriter` and `mu::project::INotationReader` respectively. Theses two classes simply create one instance of an `MeiExporter` or `MeiImporter` and call the `write()` and `read()` methods with the appropriate file names to write or read.
+In addition to these classes, there are also the `MeiWriter` and `MeiReader` classes inheriting from the `mu::project::INotationWriter` and `mu::project::INotationReader` respectively. Theses two classes simply create one instance of an `MeiExporter` or `MeiImporter` and call the `write()` and `read()` methods with the appropriate file name to write or read.
 
-The `MeiExporter` class is the `mu::engraving::Score` object is parsed and where corresponding `libmei` objects are created and added to the tree. The `MeiImporter` is the mirror of it. It parses the MEI tree and create MuseScore object and builds the `mu::engraving::Score`. In other words, these classes focus on the high level structural aspect of the export and the import.
+The `MeiExporter` class is where the `mu::engraving::Score` object is parsed and where corresponding `libmei` objects are created and added to the tree. The `MeiImporter` is the mirror of it. It parses the MEI tree and create MuseScore object and builds the `mu::engraving::Score`. In other words, these classes focus on the high level structural aspect of the export and the import. They perform essentially looping and mapping tasks. For example, going through the list of measures in the score, or generating the MEI `scoreDef` structure from the MuseScore parts and the opposite.
 
-Element-level conversion is regrouped in the `MeiConverter` class mirroring methods. For example, converting a clef from and to MEI will look like:
+Element-level conversion is regrouped in the `MeiConverter` class with mirroring reading and writing methods. For example, converting a clef from and to MEI will look like:
 ```c++
 static engraving::ClefType clefFromMEI(const libmei::Clef &meiClef, bool &warning);
 static libmei::Clef clefToMEI(engraving::ClefType clef);
 ```
-
- With this approach, atomic writing and reading conversion can be kept side-by-side, making it much easier to implement full round-tripping. That is, to ensure that files exported to MEI from MuseScore can be re-imported, but will also yield the same output if re-exported again.
+ With this approach, atomic writing and reading conversion step can be kept side-by-side, making it much easier to verify and to maintain full round-tripping. That is, to ensure that a file exported to MEI from MuseScore can be re-imported, but also that the same MEI output will be obtained if the file is re-exported again.
