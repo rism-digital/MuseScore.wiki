@@ -14,7 +14,7 @@ Previously opened MEI files appear in the file list with a dedicated `<xml> 🎵
 
 <img width="443" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/69df21e0-d449-476c-b8e1-b2c1f5ccd60e">
 
-The `Preferences` dialog includes a MEI checkbox option `Import MEI layout` (not implemented) in the `Import` section:
+The `Preferences` dialog includes a MEI checkbox option `Import MEI layout` in the `Import` section:
 
 <img width="881" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/bd71e7cf-f148-4b03-9f8c-10c021cbb58c">
 
@@ -77,7 +77,7 @@ The following metadata tags from the score properties are exported to the MEI he
 
 When importing and MEI file, the values in the MEI header (if found) as set back as score properties. The entire MEI header is also preserved. When exporting again to MEI, the original header is re-exported as such and the score properties are ignored. However, the original MEI header can be deleted from the score properties dialog.
 
-### Command-line 
+### Command-line
 
 Status ✅
 
@@ -113,6 +113,19 @@ Relevant tests:
 
 Known limitations:
 * Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
+
+### Layout option
+
+Status ✅
+
+The layout option in the export dialog and the import preferences (see above) triggers writing and reading `pb` and `sb` elements.
+
+When writing, all page and line (system) breaks are encoded into the MEI. The ones manually entered in MuseScore have a `@label="manual"`.
+
+When reading the MEI, only `pb` and `sb` with `@label="manual` are set as page and line breaks and all the others are ignored.
+
+Relevant tests:
+* [breaks-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/breaks-01/breaks-01.pdf)
 
 ### Title frame (page head)
 
