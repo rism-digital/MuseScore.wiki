@@ -2,7 +2,9 @@
 
 ## Input / output
 
-### File opening ✅
+### File opening 
+
+Status ✅
 
 MEI files can be imported from the `Open...` menu with a selection of `*.mei` files: 
 
@@ -16,14 +18,18 @@ The `Preferences` dialog includes a MEI checkbox option `Import MEI layout` (not
 
 <img width="881" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/bd71e7cf-f148-4b03-9f8c-10c021cbb58c">
 
-### File saving ✅
+### File saving 
+
+Status ✅
 
 MEI files can be saved through the `Export...` menu that includes an MEI section. The MEI section includes an option `Include page and system breaks` (not implemented) as well as the standard part extraction option:
 
 <img width="804" alt="image" src="https://github.com/rism-digital/MuseScore/assets/689412/cc2bf69b-baa9-4316-a237-b70b6b533767">
 
 
-### User feedback ✅
+### User feedback 
+
+Status ✅
 
 When possible, some feedback is provided when features cannot be imported. The feedback is shown in dialog that allows for the process to be continued if desirable:
 
@@ -31,7 +37,9 @@ When possible, some feedback is provided when features cannot be imported. The f
 
 Additional lower-level feedback might be provided in the logs
 
-### Metadata ⚠️
+### Metadata 
+
+Status ⚠️
 
 The following metadata tags from the score properties are exported to the MEI header:
 * Work title
@@ -70,7 +78,9 @@ The following metadata tags from the score properties are exported to the MEI he
 
 When importing and MEI file, the values in the MEI header (if found) as set back as score properties. The entire MEI header is also preserved. When exporting again to MEI, the original header is re-exported as such and the score properties are ignored. However, the original MEI header can be deleted from the score properties dialog.
 
-### Command-line ✅
+### Command-line 
+
+Status ✅
 
 The conversion from and to MEI through the MuseScore is possible with standard MuseScore command-line options.
 
@@ -88,7 +98,9 @@ The option `-f` can also be added to by-pass score corruption warnings.
 
 ## Core features
 
-### General score structure ✅
+### General score structure
+
+Status ✅
 
 The score structure is encoded in the top-level `scoreDef` that is the first child of `score`.
 
@@ -101,14 +113,18 @@ Relevant tests:
 Known limitations:
 * Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
 
-### Transposing information ✅
+### Transposing information
+
+Status ✅
 
 Transposing information is encoded in `staffDef@trans.diat` and `staffDef@trans.semi`
 
 Relevant tests:
 * [transpose-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/transpose-01/transpose-01.pdf)
 
-### Measure numbering ✅
+### Measure numbering
+
+Status ✅
 
 Relevant tests:
 * [measure-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-01/measure-01.pdf)
@@ -116,18 +132,24 @@ Relevant tests:
 
 Known limitations: the MuseScore barline type `Reverse final` does not exist in MEI, it is exported as double `dbl` barline
 
-### Time signatures ✅
+### Time signatures
+
+Status ✅
 
 Relevant tests:
 * [time-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-01/time-signature-01.pdf)
 * [time-signature-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/time-signature-02/time-signature-02.pdf)
 
-### Key signature ✅
+### Key signature
+
+Status ✅
 
 Relevant tests:
 * [key-signature-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/key-signature-01/key-signature-01.pdf)
 
-### Clefs ✅
+### Clefs
+
+Status ✅
 
 Relevant tests:
 * [clef-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/clef-01/clef-01.pdf)
