@@ -219,6 +219,10 @@ Relevant tests:
 * [accid-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-01/accid-01.pdf)
 * [accid-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-02/accid-02.pdf)
 
+Known limitations:
+* Enclosing accidentals are not supported (not available in MEI-Basic).
+* Triple flats / sharp are not preserved in the import.
+
 ### Grace notes
 
 ### Tuplets and beaming
