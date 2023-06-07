@@ -209,9 +209,28 @@ Status ✅
 Relevant tests:
 * [clef-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/clef-01/clef-01.pdf)
 
-### Notes (including grace notes) and rests
+### Notes and rests
+
+Status ✅
+
+Supported chord, note and rest durations range from long to 512th. Chord with different note durations are not supported.
+
+Relevant tests:
+* [accid-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-01/accid-01.pdf)
+* [accid-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-02/accid-02.pdf)
+
+### Grace notes
 
 ### Tuplets and beaming
+
+Status ✅
+
+Relevant tests:
+* [tuplet-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-01/tuplet-01.pdf)
+* [tuplet-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-02/tuplet-02.pdf)
+
+Known limitations:
+* Nested tuplets (tuplet within tuplet) are not supported.
 
 ### Ending and repeat signs (jumps such as D.S. or D.C.)
 
