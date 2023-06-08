@@ -215,9 +215,14 @@ Status ✅
 
 Supported chord, note and rest durations range from long to 512th. Chord with different note durations are not supported.
 
+Stem direction are encoded in `@stem.dir`. When the stem direction is set for notes within a beam, then all notes have a `@stem.dir`. (This could eventually be changed to `beam@place` if it is added to MEI-Basic.)
+
+Stemless notes are encoded with `@stem.len="0"`. (This could eventually be changed to `@stem.visible` if it is added to MEI-Basic.)
+
 Relevant tests:
 * [accid-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-01/accid-01.pdf)
 * [accid-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-02/accid-02.pdf)
+* [stem-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/stem-01/stem-01.pdf)
 
 Known limitations:
 * Enclosing accidentals are not supported (not available in MEI-Basic).
