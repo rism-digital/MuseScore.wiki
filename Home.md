@@ -227,7 +227,7 @@ Known limitations:
 
 ### Tuplets and beaming
 
-Tuplets are encoding with `tuplet` elements with corresponding `@num` and `@numbase`.
+Tuplets are encoding with `tuplet` elements with corresponding `@num` and `@numbase`. Bracket and number placement are encoded in `@num.place`, `@num.visible`, `@num.format`, `@bracket.place`, `@bracket.visible`.
 
 Beams automatically calculated in MuseScore are exported as `beam` elements. However, these are not reimported as such. During the import, `beam` are ignored and beaming is performed by the MuseScore beaming algorithm.
 
@@ -246,6 +246,7 @@ Relevant tests:
 * [beam-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-02/beam-02.pdf)
 * [tuplet-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-01/tuplet-01.pdf)
 * [tuplet-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-02/tuplet-02.pdf)
+* [tuplet-03](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-03/tuplet-03.pdf)
 
 Known limitations:
 * Nested tuplets (tuplet within tuplet) are not supported.
