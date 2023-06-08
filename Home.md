@@ -227,7 +227,7 @@ Known limitations:
 
 ### Tuplets and beaming
 
-Tuplets are encoding with `tuplet` elements with corresponding `@num` and `@numbase`. Bracket and number placement are encoded in `@num.place`, `@num.visible`, `@num.format`, `@bracket.place`, `@bracket.visible`.
+Tuplets are encoding with `tuplet` elements with corresponding `@num` and `@numbase`. Bracket and number styles and tuplet placement are encoded in `@num.place`, `@num.visible`, `@num.format`, `@bracket.place`, `@bracket.visible`.
 
 Beams automatically calculated in MuseScore are exported as `beam` elements. However, these are not reimported as such. During the import, `beam` are ignored and beaming is performed by the MuseScore beaming algorithm.
 
