@@ -70,7 +70,7 @@ The following metadata tags from the score properties are exported to the MEI he
 </meiHead>
 ```
 
-:warning: The following tags are currently **not preserved** since no obvious place in MEI basic has been found:
+:warning: The following tags are currently **not preserved** since no obvious place in MEI-Basic has been found:
 * Creation date
 * Platform
 * Source
@@ -227,14 +227,30 @@ Known limitations:
 
 ### Tuplets and beaming
 
+Tuplets are encoding with `tuplet` elements with corresponding `@num` and `@numbase`.
+
+Beams automatically calculated in MuseScore are exported as `beam` elements. However, these are not reimported as such. During the import, `beam` are ignored and beaming is performed by the MuseScore beaming algorithm.
+
+Beam modes in MuseScore (e.g., forcing the start of a new beam, or joining beams) are exported as `@type` attributes as follow:
+
+* Beam start as `beam@type="mscore-begin"`
+* Beam middle (joining of a beams) as `note|rest|chord@type="mscore-beam-mid"`
+* No beam as `note|rest|chord@type="mscore-beam-none"`
+* 16th sub beam as `note|rest|chord@type="mscore-beam-begin16"`
+* 32nd sub beam as `note|rest|chord@type="mscore-beam-begin32"`
+
 Status ✅
 
 Relevant tests:
+* [beam-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-01/beam-01.pdf)
+* [beam-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-02/beam-02.pdf)
 * [tuplet-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-01/tuplet-01.pdf)
 * [tuplet-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-02/tuplet-02.pdf)
 
 Known limitations:
 * Nested tuplets (tuplet within tuplet) are not supported.
+* Since `@breaksec` is not available in MEI-Basic, these are represented with the `@type` attribute. This can be changed if eventually `@breaksec` is added to MEI-Basic
+* Feathered are not supported.
 
 ### Ending and repeat signs (jumps such as D.S. or D.C.)
 
