@@ -219,14 +219,18 @@ Stem direction are encoded in `@stem.dir`. When the stem direction is set for no
 
 Stemless notes are encoded with `@stem.len="0"`. (This could eventually be changed to `@stem.visible` if it is added to MEI-Basic.)
 
+Cross-staff notation is encoded with `@staff` and the appropriate staff number value. It is supported for `chord`, `note` and `rest`. The staff displacement is constrained to one staff above or below since it seems there is not reason to allow for more than that.
+
 Relevant tests:
 * [accid-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-01/accid-01.pdf)
 * [accid-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/accid-02/accid-02.pdf)
 * [stem-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/stem-01/stem-01.pdf)
+* [cross-staff-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/cross-staff-01/cross-staff-01.pdf)
 
 Known limitations:
 * Enclosing accidentals are not supported (not available in MEI-Basic).
 * Triple flats / sharp are not preserved in the import.
+* Cross-staff for chords with only some one or some of the notes on the staff above or the staff below is not supported since this can only be achieved with a workaround in MuseScore .
 
 ### Grace notes
 
