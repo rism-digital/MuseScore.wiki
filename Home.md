@@ -230,7 +230,19 @@ Known limitations:
 
 ### Grace notes
 
+Status ✅
+
+Grace notes are encoded as `graceGrp` with the appropriate `@attach` and `@grace`. Preceding grace notes are encoded with `@attach="pre"`, and ending (i.e., following) grace notes with `@attach="post"`. For preceding grace notes, the acciaccature will have a `@grace="unacc"` and appogiature `@grace="acc"`. For ending grace notes, the value is `@grace="unknown"`. The grace groups will contain `chord`, `note` and `beam`. Note duration are encoded as standard MEI duration in `@dur`.
+
+For wider compatibility, MEI import also supports grace notes encoded without being wrapped within a `graceGrp`. One limitation of this approach is that ending grace notes are not supported. The grace notes will always be attached to the following `chord` or `note`, or ignored if appearing at the end of a measure.
+
+Relevant tests:
+* [gracenote-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/gracenote-01/gracenote-01.pdf)
+* [gracenote-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/gracenote-02/gracenote-02.pdf)
+
 ### Tuplets and beaming
+
+Status ✅
 
 Tuplets are encoding with `tuplet` elements with corresponding `@num` and `@numbase`. Bracket and number styles and tuplet placement are encoded in `@num.place`, `@num.visible`, `@num.format`, `@bracket.place`, `@bracket.visible`.
 
@@ -243,8 +255,6 @@ Beam modes in MuseScore (e.g., forcing the start of a new beam, or joining beams
 * No beam as `note|rest|chord@type="mscore-beam-none"`
 * 16th sub beam as `note|rest|chord@type="mscore-beam-begin16"`
 * 32nd sub beam as `note|rest|chord@type="mscore-beam-begin32"`
-
-Status ✅
 
 Relevant tests:
 * [beam-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-01/beam-01.pdf)
