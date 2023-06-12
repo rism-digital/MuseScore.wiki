@@ -120,9 +120,9 @@ Status ✅
 
 The layout option in the export dialog and the import preferences (see above) triggers writing and reading `pb` and `sb` elements.
 
-When writing, all page and line (system) breaks are encoded into the MEI. The ones manually entered in MuseScore have a `@label="manual"`.
+When writing, all page and line (system) breaks are encoded into the MEI. The ones manually entered in MuseScore have a `@type="mscore-manual"`.
 
-When reading the MEI, only `pb` and `sb` with `@label="manual` are set as page and line breaks and all the others are ignored.
+When reading the MEI, only `pb` and `sb` with `@type="mscore-manual` are set as page and line breaks and all the others are ignored.
 
 Relevant tests:
 * [breaks-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/breaks-01/breaks-01.pdf)
@@ -138,12 +138,12 @@ The top (first) text frame in MuseScore is encoded as `pgHead`. Text elements ar
 * Poet (lyricist): bottom-left, size `normal`
 * Instrument excerpt: top-left, size `normal`
 
-The `pgHead` is organized in `<rend>` elements (up to 9) representing positions aligned with `@halign` and `@valign`. Each text element is encoded in its own `<rend>` with the desired `@fontsize`. The type of the text element is encoded in `@label`. For example:
+The `pgHead` is organized in `<rend>` elements (up to 9) representing positions aligned with `@halign` and `@valign`. Each text element is encoded in its own `<rend>` with the desired `@fontsize`. The type of the text element is encoded in `@type`. For example:
 
 ```xml
 <pgHead>
    <rend halign="center" valign="top">
-      <rend label="title" fontsize="x-large">Ach Gott und Herr</rend>
+      <rend type="title" fontsize="x-large">Ach Gott und Herr</rend>
    </rend>
 </pgHead>
 ```
@@ -213,7 +213,7 @@ Relevant tests:
 
 Status ✅
 
-Supported chord, note and rest durations range from long to 512th. Chord with different note durations are not supported.
+Supported chord, note and rest durations range from long to 512th. Chords with different note durations are not supported.
 
 Stem direction are encoded in `@stem.dir`. When the stem direction is set for notes within a beam, then all notes have a `@stem.dir`. (This could eventually be changed to `beam@place` if it is added to MEI-Basic.)
 
@@ -256,7 +256,7 @@ Relevant tests:
 Known limitations:
 * Nested tuplets (tuplet within tuplet) are not supported.
 * Since `@breaksec` is not available in MEI-Basic, these are represented with the `@type` attribute. This can be changed if eventually `@breaksec` is added to MEI-Basic
-* Feathered are not supported.
+* Feathered beams are not supported.
 
 ### Ending and repeat signs (jumps such as D.S. or D.C.)
 
