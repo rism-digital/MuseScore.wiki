@@ -274,6 +274,9 @@ Known limitations:
 
 ### Ending and repeat signs (jumps such as D.S. or D.C.)
 
+Relevant tests:
+* [ending-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/ending-01/ending-01.pdf)
+
 ### Tempo markings
 
 ### Dynamics (ff, s.p, sfz etc.)
