@@ -175,6 +175,8 @@ Irregular (e.g., a pickup measure) will be have a `measure@metcon="false"`.
 
 MuseScore also has the option of adding a number to the measure count. The value is taken into account when writing and reading `measure@n`.
 
+For end barlines with a repetition, the number of sounding repetitions given in MuseScore is encoded as `@type="mscore-repeat-n` where `n` is the value of the repeat parameter in MuseScore.
+
 Relevant tests:
 * [measure-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-01/measure-01.pdf)
 * [measure-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/measure-02/measure-02.pdf)
@@ -274,12 +276,32 @@ Known limitations:
 
 ### Ending and repeat signs (jumps such as D.S. or D.C.)
 
+Status ✅ (endings)
+
+Voltas are encoded with `ending` elements. The text of the volta is encoded in `@label`. Open voltas will have a `@lendsym="none"`. The styling of the line is encoded in `@lform` with `dashed` and `dotted` possible values.
+
+Sound processing parameters of the voltas are encoded with `@type`, with the repeat list encoded with one attribute value for each entry in the list. Namely `mscore-repeat-1 mscore-repeat-3` for a list value `1,3` in MusesScore.
+
 Relevant tests:
 * [ending-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/ending-01/ending-01.pdf)
 
 ### Tempo markings
 
 ### Dynamics (ff, s.p, sfz etc.)
+
+Status ✅
+
+Dynamics are encoded with `dynam` control events within the corresponding `measure`. Coded dynamics in MuseScore are encoded as text, such as `pp`. Dynamics with mixed text and coded dynamics, such as `sempre pp` or `molto ff`, are also supported. 
+
+In addition to the text, the dynamic code is encoded in `@label`. Multi-line dynamics is also supported.
+
+Import of dynamic encoded with `@tstamp` attribute is also supported, even though these will not be preserved. Only dynamics for which a `chord`, `note`, or `rest` corresponding to the `@tstamp` can be found will be imported.
+
+Relevant tests:
+* [dynamic-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/dynamic-01/dynamic-01.pdf)
+
+Known limitations:
+* Text formatting (i.e., italic, bold, etc.) within a text element is currently not preserved.
 
 ### Fermata
 
