@@ -114,6 +114,20 @@ Relevant tests:
 Known limitations:
 * Bar line spanning in MuseScore is defined on a staff level. In MEI, this is defined through `staffGrp@bar.thru`. The current implementation, the value for `@bar.thru` is determined by the spanning of the first staff, and only for the first level of nesting `staffGrp`. 
 
+### XML IDs
+
+Status ✅
+
+Exporting from MEI from MuseScore generates MEI IDs stored in `@xml:id`. These are used for internal referencing (e.g., the `@startid` on a `dynam` referencing the `chord` it is attached to), but they can also be used for referencing MEI elements externally.
+
+Note than no ID in MEI data imported into MuseScore will be preserved and that all IDs will newly generated during export. However, the MuseScore MEI IDs are generated in a deterministic manner. This means that exporting exactly the same file twice from MuseScore will produce two MEI files with identical IDs as long as the content of the file has not changed.
+
+There are two types of generated IDs. The first one are the IDs assigned to durational elements corresponding to ChordRest belongs to Segment elements in MuseScore. These IDs are track- and time-based and are assigned to MEI `chord`, `note`, `rest` and `space` elements, however only when these correspond to a ChordRest belonging directly to a Segments. This excludes grace notes, or notes within a chord.
+
+The second type of IDs  counter-based, and the value of the `@xml:id` is constructed based on the value of multiple counters that are incremented or reset as appropriate during the file export.
+
+The main difference between the two types of IDs is that track- and time-based IDs are more stable. For instance, the `@xml:id` of a `rest` that is a the fourth quarter note position of the second measure will remain the same when re-exporting the file to MEI even if some notes or rests have been added or removed before it. On the contrary, counter-based IDs are more likely to change when content preceding an element of the score has been modified.
+
 ### Layout option
 
 Status ✅
