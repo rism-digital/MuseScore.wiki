@@ -299,8 +299,8 @@ Sound processing parameters of the voltas are encoded with `@type`, with the rep
 Jump and marker elements are encoded with `repeatMark`. The `@func` stores the type for Marker (`coda`, `segno ` and `fine`) and Jump (`dalsegno` and `dacapo`).
 
 An additional `@type` attribute is used to encoded the specific MuseScore type. For example:
-* `repeatMark="mscore-marker-varied-coda` for the MuseScore coda variation.
-* `repeatMark="mscore-jump-dc-al-double-coda` for the MuseScore jump D.C. al Double Coda.
+* `repeatMark@type="mscore-marker-varied-coda` for the MuseScore coda variation.
+* `repeatMark@type="mscore-jump-dc-al-double-coda` for the MuseScore jump D.C. al Double Coda.
 
 Relevant tests:
 * [ending-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/ending-01/ending-01.pdf)
