@@ -126,8 +126,6 @@ There are two types of generated IDs. The first one are the IDs assigned to dura
 
 The second type of IDs are counter-based, and the value of the `@xml:id` is constructed based on the value of multiple counters that are incremented or reset as appropriate during the file export.
 
-The main difference between the two types of IDs is that track- and time-based IDs are more stable. For instance, the `@xml:id` of a `rest` that is a the fourth quarter note position of the second measure will remain the same when re-exporting the file to MEI even if some notes or rests have been added or removed before it. On the contrary, counter-based IDs are more likely to change. For example, the ID of an element of a certain type (e.g., `accid`) will change if an element of the same type has been added or removed before it, however only within a limited scope (in the same `layer` for the `accid` example) since counter are reset whenever possible.
-
 Example of a track- and time-based ID (second staff, first layer, time 15 / 2): 
 ```xml
 <note xml:id="s2l1_t15_2"/>
@@ -137,6 +135,9 @@ Example of a counter-based ID (first tempo indication in the 14th measure):
 ```xml
 <tempo xml:id="m14tp1"/>
 ```
+
+The main difference between the two types of IDs is that track- and time-based IDs are more stable. For instance, the `@xml:id` of a `rest` that is a the fourth quarter note position of the second measure will remain the same when re-exporting the file to MEI even if some notes or rests have been added or removed before it. On the contrary, counter-based IDs are more likely to change. For example, the ID of an element of a certain type (e.g., `accid`) will change if an element of the same type has been added or removed before it, however only within a limited scope (in the same `layer` for the `accid` example) since counter are reset whenever possible.
+
 
 ### Layout option
 
