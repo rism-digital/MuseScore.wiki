@@ -358,9 +358,7 @@ Known limitations:
 
 Status ✅
 
-Fermata are encoded with `fermata` control events within the corresponding `measure`. They are attached to a `note`, `chord` or `rest` with `@startid`.
-
-Fermata attached to the end bar line of a measure as encoded with the appropriate `@staff` and `@tstamp` and not with `@startid`.
+Fermata are encoded with `fermata` control events within the corresponding `measure`. They are attached to a `note`, `chord` or `rest` with `@startid`. Fermata attached to the end bar line of a measure are a special case and are encoded with the appropriate `@staff` and `@tstamp` and not with `@startid`.
 
 Import of fermata encoded with `@tstamp` attribute is also supported, even though these will not be preserved. Only dynamics for which a `chord`, `note`, or `rest` corresponding to the `@tstamp` can be found will be imported. There is one exception for `fermata` with a `@tstamp` pointing to the end of the measure. These will be imported as a fermata attached to the end bar line.
 
