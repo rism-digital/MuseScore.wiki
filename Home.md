@@ -290,6 +290,7 @@ Beam modes in MuseScore (e.g., forcing the start of a new beam, or joining beams
 Relevant tests:
 * [beam-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-01/beam-01.pdf)
 * [beam-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-02/beam-02.pdf)
+* [beam-03](https://github.com/rism-digital/musescore-mei-tests/tree/main/beam-03/beam-03.pdf)
 * [tuplet-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-01/tuplet-01.pdf)
 * [tuplet-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-02/tuplet-02.pdf)
 * [tuplet-03](https://github.com/rism-digital/musescore-mei-tests/tree/main/tuplet-03/tuplet-03.pdf)
@@ -379,6 +380,17 @@ Known limitations:
 * The vertical position of a breath and caesura is different (lower) after import.
 
 ### Figure bass and chord labels
+
+Chord labels and roman numerals in MuseScore are encoded with `harm`. In the export, the plain text (as entered by the user) is encoded as text content of the `harm`, with no formatting. When importing, the text is re-processed by MuseScore.
+
+For distinguishing between chord labels and roman numerals, a `harm@type` attribute is used with `mscore-roman` for roman numerals.
+
+Relevant tests:
+* [chord-label-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/chord-label-01/chord-label-01.pdf)
+* [roman-numeral-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/roman-numeral-01/roman-numeral-01.pdf)
+
+Known limitations:
+* Chord labels or roman numeral attached to a voice for which there is no note or rest are ignored.
 
 ### Additional text directives
 
