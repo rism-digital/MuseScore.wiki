@@ -390,7 +390,7 @@ Relevant tests:
 * [roman-numeral-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/roman-numeral-01/roman-numeral-01.pdf)
 
 Known limitations:
-* Chord labels or roman numeral attached to a voice for which there is no note or rest are ignored.
+* Chord labels or roman numerals attached to a voice for which there is no note or rest are ignored.
 
 ### Additional text directives
 
