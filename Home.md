@@ -379,7 +379,7 @@ Relevant tests:
 Known limitations:
 * The vertical position of a breath and caesura is different (lower) after import.
 
-### Figure bass and chord labels
+### Chord labels and roman numerals
 
 Chord labels and roman numerals in MuseScore are encoded with `harm`. In the export, the plain text (as entered by the user) is encoded as text content of the `harm`, with no formatting. When importing, the text is re-processed by MuseScore.
 
@@ -397,6 +397,8 @@ Known limitations:
 ### Slurs and ties
 
 ## Additional features
+
+### Figure bass
 
 ### Note articulation (stacc.)
 
