@@ -1,5 +1,5 @@
 ```bash
-git clone -b develop-mei-wip https://github.com/rism-digital/MuseScore
+git clone -b master https://github.com/rism-digital/MuseScore
 cd MuseScore
 mkdir applebuild
 cd applebuild
