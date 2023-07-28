@@ -396,6 +396,17 @@ Known limitations:
 
 ### Slurs and ties
 
+Slurs are encoded with `slur` using `@startid` and `@endid`.
+
+The placement of the slurs is encoded with `@curvedir`, and the style with `@lform`.
+
+Relevant tests:
+* [slur-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/slur-01/slur-01.pdf)
+* [slur-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/slur-02/slur-02.pdf)
+
+Known limitations:
+* The is no distinction in the export between dashed and wide-dashed slur and both are exported with `@lform="dashed"`.
+
 ## Additional features
 
 ### Figure bass
