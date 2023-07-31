@@ -394,15 +394,33 @@ Known limitations:
 
 ### Additional text directives
 
+MuseScore has different types of text directives, which are encoded with `dir` using `@startid`. The following MuseScore types of directives are exported as `dir`:
+* Expression
+* Playtech annotation
+* Staff text
+
+The distinction of the type of directive is encoded in the `dir@type` attribute. The default is given to expressions, and others have the following values:
+* `mscore-playtech-annotation`
+* `mscore-staff-text`
+
+The style (normal or italic) and the position (above or below) is inferred from the type. A custom position in MuseScore is encoded in `@place`.
+
+Relevant tests:
+* [dir-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/dir-01/dir-01.pdf)
+
+Known limitations:
+* Text formatting within the directive is ignored.
+
 ### Slurs and ties
 
-Slurs are encoded with `slur` using `@startid` and `@endid`.
+Slurs are encoded with `slur`, and ties with `tie`, both using `@startid` and `@endid`.
 
-The placement of the slurs is encoded with `@curvedir`, and the style with `@lform`.
+The placement of the slurs or ties is encoded with `@curvedir`, and the style with `@lform`.
 
 Relevant tests:
 * [slur-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/slur-01/slur-01.pdf)
 * [slur-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/slur-02/slur-02.pdf)
+* [tie-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/tie-01/tie-01.pdf)
 
 Known limitations:
 * The is no distinction in the export between dashed and wide-dashed slur and both are exported with `@lform="dashed"`.
