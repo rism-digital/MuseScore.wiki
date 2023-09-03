@@ -445,7 +445,7 @@ Relevant tests:
 Status ✅
 
 Relevant tests:
-* [hairpin-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/haipin-01/hairpin-01.pdf)
+* [hairpin-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/hairpin-01/hairpin-01.pdf)
 
 ### Lyrics
 
@@ -456,6 +456,9 @@ Relevant tests:
 * [lyric-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/lyric-02/lyric-02.pdf)
 * [lyric-03](https://github.com/rism-digital/musescore-mei-tests/tree/main/lyric-03/lyric-03.pdf)
 
+Known limitations:
+* Any SMuFL character within a lyric is considered to be an elision character
+* Elision character is always SMuFL character `lyricsElision` (U+E551)
 
 ### Figure bass
 
