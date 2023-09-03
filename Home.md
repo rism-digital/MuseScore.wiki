@@ -120,24 +120,24 @@ Status ✅
 
 Exporting from MEI from MuseScore generates MEI IDs (i.e., `@xml:id`s). These are used for internal referencing (e.g., the `@startid` on a `dynam` referencing the `chord` it is attached to), but they can also be used for referencing MEI elements externally.
 
-No ID in MEI data imported into MuseScore will be preserved and all IDs will newly generated if the file is re-exported. However, the MuseScore MEI IDs are generated in a deterministic manner. This means that exporting exactly the same file twice from MuseScore will produce two MEI files with identical IDs as long as the content of the file has not changed.
+The MEI IDs are randomly generated. This means that exporting a file twice will have different MEI IDs. However, it is possible to seed the random generator with a value to be given in a `xml:id` property in the MuseScore metatag properties. When exporting to MEI, the value in the metatag is set as the `@xml:id` of the root `mei` element. It is preserved at import too, meaning the the `mei@xml:id` is set as `xml:id` metatag property in the imported MuseScore file.
 
-There are two types of generated IDs. The first one are the IDs assigned to durational elements corresponding to MuseScore ChordRest belonging to a Segment in MuseScore. These IDs are track- and time-based and are assigned to MEI `chord`, `note`, `rest` and `space` elements, however only when these correspond to a ChordRest belonging directly to a Segment. This means that it excludes grace notes, or notes within a chord.
+Some elements that do not have a corresponding MuseScore object have no `@xml:id`. These are:
+* `accid`
+* `beam`
+* `gracegrp`
+* `syl`
+* `verse`
 
-The second type of IDs are counter-based, and the value of the `@xml:id` is constructed based on the value of multiple counters that are incremented or reset as appropriate during the file export.
+It is also the case for `scoreDef` and its content as well as `section`, `staff`, `layer`.
 
-Example of a track- and time-based ID (second staff, first layer, time 15 / 2): 
-```xml
-<note xml:id="s2l1_t15_2"/>
-```
+#### Re-importing MEI data
 
-Example of a counter-based ID (first tempo indication in the 14th measure): 
-```xml
-<tempo xml:id="m14tp1"/>
-```
+When no `mei@xml:id` is given in the imported data, IDs in MEI data imported into MuseScore will be preserved, however only in memory and not in the MuseScore files. This means that they will be preserved only if the MEI file is re-exported straight away. All IDs will newly generated if the file is closed, re-open and then re-exported.
 
-The main difference between the two types of IDs is that track- and time-based IDs are more stable. For instance, the `@xml:id` of a `rest` that is a the fourth quarter note position of the second measure will remain the same when re-exporting the file to MEI even if some notes or rests have been added or removed before it. On the contrary, counter-based IDs are more likely to change. For example, the ID of an element of a certain type (e.g., `accid`) will change if an element of the same type has been added or removed before it, however only within a limited scope (in the same `layer` for the `accid` example) since counter are reset whenever possible.
+Modifying the data (e.g., changing the pitch of a note) will not modify the ID for the note. If some of the data is copied (e.g., the content of a measure), the copied data will be attribute new random IDs at export. 
 
+If a `mei@xml:id` is given in the imported data, the value will be used to seed the random generator and IDs will be regenerated. Having modified the data (e.g., changed the pitch of a note) will not impact the MEI IDs, which will remain the same. However, if some elements are inserted or deleted, that will modify the IDs in the resulting MEI file.
 
 ### Layout option
 
@@ -381,6 +381,8 @@ Known limitations:
 
 ### Chord labels and roman numerals
 
+Status ✅
+
 Chord labels and roman numerals in MuseScore are encoded with `harm`. In the export, the plain text (as entered by the user) is encoded as text content of the `harm`, with no formatting. When importing, the text is re-processed by MuseScore.
 
 For distinguishing between chord labels and roman numerals, a `harm@type` attribute is used with `mscore-roman` for roman numerals.
@@ -393,6 +395,8 @@ Known limitations:
 * Chord labels or roman numerals attached to a voice for which there is no note or rest are ignored.
 
 ### Additional text directives
+
+Status ✅
 
 MuseScore has different types of text directives, which are encoded with `dir` using `@startid`. The following MuseScore types of directives are exported as `dir`:
 * Expression
@@ -413,6 +417,8 @@ Known limitations:
 
 ### Slurs and ties
 
+Status ✅
+
 Slurs are encoded with `slur`, and ties with `tie`, both using `@startid` and `@endid`.
 
 The placement of the slurs or ties is encoded with `@curvedir`, and the style with `@lform`.
@@ -427,12 +433,32 @@ Known limitations:
 
 ## Additional features
 
+### Ottava lines
+
+Status ✅
+
+Relevant tests:
+* [octava-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/octava-01/octava-01.pdf)
+
+### Hairpins
+
+Status ✅
+
+Relevant tests:
+* [hairpin-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/haipin-01/hairpin-01.pdf)
+
+### Lyrics
+
+Status ✅
+
+Relevant tests:
+* [lyric-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/lyric-01/lyric-01.pdf)
+* [lyric-02](https://github.com/rism-digital/musescore-mei-tests/tree/main/lyric-02/lyric-02.pdf)
+* [lyric-03](https://github.com/rism-digital/musescore-mei-tests/tree/main/lyric-03/lyric-03.pdf)
+
+
 ### Figure bass
 
 ### Note articulation (stacc.)
 
 ### Ornaments such as mordents and turns
-
-### Ottava lines
-
-### Hairpins
