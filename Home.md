@@ -462,6 +462,36 @@ Known limitations:
 
 ### Figure bass
 
+Status ✅
+
+Relevant tests:
+* [fig-bass-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/fig-bass-01/fig-bass-01.pdf)
+
 ### Note articulation (stacc.)
 
+Status ✅
+
+Relevant tests:
+* [artic-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/artic-01/artic-01.pdf)
+
 ### Ornaments such as mordents and turns
+
+Status ✅
+
+Relevant tests:
+* [ornam-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/ornam-01/ornam-01.pdf)
+* [mordent-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/mordent-01/mordent-01.pdf)
+
+### Arpeggios
+
+Status ✅
+
+Relevant tests:
+* [arpeg-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/arpeg-01/arpeg-01.pdf)
+
+### Piano pedal marks
+
+Status ✅
+
+Relevant tests:
+* [pedal-01](https://github.com/rism-digital/musescore-mei-tests/tree/main/pedal-01/pedal-01.pdf)
